@@ -8,7 +8,6 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![HuggingFace 0.8B](https://img.shields.io/badge/🤗%20Model-MiniNPC--0.8B--v4-yellow)](https://huggingface.co/111evan09/MiniNPC-0.8B-v4)
-[![HuggingFace 119M](https://img.shields.io/badge/🤗%20Model-MiniNPC--119M--v4-yellow)](https://huggingface.co/111evan09/MiniNPC-119M-v4)
 [![HuggingFace Dataset](https://img.shields.io/badge/🤗%20Dataset-MiniNPC--v4--Dataset-green)](https://huggingface.co/datasets/111evan09/MiniNPC-v4-Dataset)
 
 ---
@@ -29,7 +28,6 @@
    - **Discrete Metric/Affinity Buckets**: Outputs strictly bounded buckets (`无 / 小幅+1 / 中幅+2 / 大幅+3 / 小幅-1 / 中幅-2 / 大幅-3`) with **100% zero LLM arithmetic leakage**, leaving exact numerical deltas fully under game designer / engine control.
 5. **Extreme Edge Compression (`1.50 GB → 256.2 MB`, -83%)**
    - **MiniNPC-0.8B-v4**: Lossless Post-SFT BPE Vocabulary Pruning (`248,320 → 46,976` tokens, `752.4M → 546.2M` params) + domain `imatrix` quantization → **`256.2 MB`** (`IQ3_M`) or **`304.8 MB`** (`IQ4_XS-q4emb`, 100% menu faithful), running at **663–774 tok/s** single-stream.
-   - **MiniNPC-119M-v4**: From-scratch `119M` `Qwen3ForCausalLM` (`49K` vocab) trained on the same v4 pipeline, targeting **`< 80 MB`** quantized for ultra-low-end edge devices.
 
 ---
 
@@ -54,17 +52,6 @@ All training, data synthesis/rewriting, lossless vocab pruning, quantization, ev
 | Pruned `IQ4_XS` | 47K / 546M | 316.6 MB | 711.2 tok/s | 1971 tok/s | 93.67% | **100.0%** | 100% | 100% | **100.0%** | 100% | 5/5 |
 | **Pruned `IQ4_XS-q4emb` (Recommended)** | **47K / 546M** | **304.8 MB** | 725.1 tok/s | **2029 tok/s** | 93.33% | **100.0%** | **100%** | **100%** | **100.0%** | **100%** | **5/5** |
 | **Pruned `IQ3_M` (Smallest Edge Tier)** | **47K / 546M** | **256.2 MB** | 663.1 tok/s | 1874 tok/s | **97.67%** | 99.0% | **100%** | **100%** | 99.67% | **100%** | **5/5** |
-
-### From-Scratch Ultra-Tiny Sibling (`MiniNPC-119M-v4`, `v41_eval_300`)
-
-| Tier | Size | Single-Stream | Batch-8 | Format | Discrete Bucket | Math-Free | Monologue | Trap Avoid | Multi-Step | Anti-Cliché |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| BF16 | 231.4 MB | 958.5 tok/s | 2703 tok/s | 89.0% | 99.67% | 100% | 100% | 100% | 99.67% | 100% |
-| `Q8_0` | 123.9 MB | 932.9 tok/s | 2738 tok/s | 91.33% | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** |
-| **`Q4_K_M`** | **92.8 MB** | 899.1 tok/s | 2819 tok/s | **92.0%** | 99.67% | **100%** | **100%** | **100%** | **100%** | **100%** |
-| **`IQ4_XS-q4emb`** | **66.0 MB** | **1010.0 tok/s** | **2881 tok/s** | 86.0% | 99.33% | **100%** | 99.67% | **100%** | 99.67% | **100%** |
-
-> *Note on `119M`: As a from-scratch pretrained 119M research model, raw unconstrained exact copying of unseen long Chinese menu names is `<1%`; pair `MiniNPC-119M-v4` with `MenuTrieLogitsProcessor` (`scripts/eval/eval_v3_constrained.py`) for 100% menu faithfulness, or use `MiniNPC-0.8B-v4` (`256–305 MB`) for production zero-shot faithfulness out of the box.*
 
 ---
 
@@ -142,5 +129,5 @@ python scripts/quant/prune_vocab_v4.py --src runs/final_soup --dst runs/final_pr
 
 ## License
 
-- Code, Dataset (`MiniNPC-v4-Dataset`), and `MiniNPC-119M-v4`: **Apache-2.0**.
+- Code and Dataset (`MiniNPC-v4-Dataset`): **Apache-2.0**.
 - `MiniNPC-0.8B-v4`: Fine-tuned from `Qwen/Qwen3.5-0.8B`, licensed under **Apache-2.0**.
