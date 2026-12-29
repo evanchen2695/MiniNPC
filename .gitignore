@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.imatrix
+*.jsonl
+*.log
+github.txt
+huggingface.txt
+*.env
+.DS_Store

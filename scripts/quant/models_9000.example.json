@@ -1,0 +1,8 @@
+[
+  {"id": "pruned_iq3_m",        "label": "剪枝 IQ3_M · 256.2 MB (最小档 · 97.7%格式)",   "port": 9102},
+  {"id": "pruned_iq4_xs_q4emb", "label": "剪枝 IQ4_XS-q4emb · 304.8 MB (零损推荐 · 100%忠实)", "port": 9103},
+  {"id": "pruned_iq4_xs",       "label": "剪枝 IQ4_XS · 316.6 MB (4-bit · 100%忠实)",   "port": 9104},
+  {"id": "pruned_q4_k_m",       "label": "剪枝 Q4_K_M · 340.2 MB (最快 774 tok/s)",     "port": 9105},
+  {"id": "final_q8_0",          "label": "原词表 Q8_0 · 774.2 MB (8-bit 高精度)",       "port": 9106},
+  {"id": "final_bf16",          "label": "原版 BF16 · 1.50 GB (无量化基准)",            "port": 9107}
+]
