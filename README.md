@@ -55,6 +55,17 @@ All training, data synthesis/rewriting, lossless vocab pruning, quantization, ev
 | **Pruned `IQ4_XS-q4emb` (Recommended)** | **47K / 546M** | **304.8 MB** | 725.1 tok/s | **2029 tok/s** | 93.33% | **100.0%** | **100%** | **100%** | **100.0%** | **100%** | **5/5** |
 | **Pruned `IQ3_M` (Smallest Edge Tier)** | **47K / 546M** | **256.2 MB** | 663.1 tok/s | 1874 tok/s | **97.67%** | 99.0% | **100%** | **100%** | 99.67% | **100%** | **5/5** |
 
+### From-Scratch Ultra-Tiny Sibling (`MiniNPC-119M-v4`, `v41_eval_300`)
+
+| Tier | Size | Single-Stream | Batch-8 | Format | Discrete Bucket | Math-Free | Monologue | Trap Avoid | Multi-Step | Anti-Cliché |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| BF16 | 231.4 MB | 958.5 tok/s | 2703 tok/s | 89.0% | 99.67% | 100% | 100% | 100% | 99.67% | 100% |
+| `Q8_0` | 123.9 MB | 932.9 tok/s | 2738 tok/s | 91.33% | **100%** | **100%** | **100%** | **100%** | **100%** | **100%** |
+| **`Q4_K_M`** | **92.8 MB** | 899.1 tok/s | 2819 tok/s | **92.0%** | 99.67% | **100%** | **100%** | **100%** | **100%** | **100%** |
+| **`IQ4_XS-q4emb`** | **66.0 MB** | **1010.0 tok/s** | **2881 tok/s** | 86.0% | 99.33% | **100%** | 99.67% | **100%** | 99.67% | **100%** |
+
+> *Note on `119M`: As a from-scratch pretrained 119M research model, raw unconstrained exact copying of unseen long Chinese menu names is `<1%`; pair `MiniNPC-119M-v4` with `MenuTrieLogitsProcessor` (`scripts/eval/eval_v3_constrained.py`) for 100% menu faithfulness, or use `MiniNPC-0.8B-v4` (`256–305 MB`) for production zero-shot faithfulness out of the box.*
+
 ---
 
 ## 4. Repository Structure
