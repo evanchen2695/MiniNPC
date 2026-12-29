@@ -580,7 +580,7 @@ def run_inference(payload: dict) -> dict:
         "tps": round(n_tok / dt, 1),
     }
     try:
-        with open("/workspace/pretrain_vla/v3/chat_logs_v3.jsonl", "a", encoding="utf-8") as lf:
+        with open("chat_logs.jsonl", "a", encoding="utf-8") as lf:
             lf.write(json.dumps({"ts": time.strftime("%Y-%m-%d %H:%M:%S"), "in": user_input, "out": res}, ensure_ascii=False) + "\n")
     except Exception:
         pass
@@ -676,7 +676,7 @@ def main():
         VIDX_V3 = VocabIndex(TOK_V3)
         MODEL_V3 = AutoModelForCausalLM.from_pretrained(args.ckpt, dtype=torch.bfloat16, trust_remote_code=True).cuda().eval()
 
-    print(f"[Server] Ready! Serving {MODEL_NAME} on http://{args.host}:{args.port} (nginx proxy :7861)", flush=True)
+    print(f"[Server] Ready! Serving {MODEL_NAME} on http://{args.host}:{args.port}", flush=True)
     server = ThreadingHTTPServer((args.host, args.port), NPCHandler)
     server.serve_forever()
 
