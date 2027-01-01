@@ -4,130 +4,81 @@
   <b>English</b> | <a href="README_zh.md">简体中文</a>
 </p>
 
-**Ultra-Lightweight Edge LLMs for Game NPC Autonomous Planning, Real-Time Strategy Replanning & Natural Dialogue (`256 MB` GGUF)**
+**Open-Source Edge Game AI NPC Models for Autonomous Planning, Receipt-Driven Replanning & Natural Dialogue (`Apache 2.0`)**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HuggingFace 0.8B](https://img.shields.io/badge/🤗%20Model-MiniNPC--0.8B--v4-yellow)](https://huggingface.co/111evan09/MiniNPC-0.8B-v4)
-[![HuggingFace Dataset](https://img.shields.io/badge/🤗%20Dataset-MiniNPC--v4--Dataset-green)](https://huggingface.co/datasets/111evan09/MiniNPC-v4-Dataset)
+[![HF 2B](https://img.shields.io/badge/🤗%20Model-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/Mini-NPC-2B-20270101)
+[![HF 0.8B](https://img.shields.io/badge/🤗%20Model-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101)
 
 ---
 
-## 1. Core Capabilities
+## 1. Released Models
 
-**MiniNPC** is purpose-built for **on-device / edge local inference** in mobile, indie, and single-player games—zero cloud API latency or cost, giving every NPC believable agency, adaptability, and personality:
-
-1. **Autonomous Daily Work Scheduling**
-   - Plans **2–6 sequential executable actions** (`;`-separated) at wake-up or idle intervals by jointly reasoning over persona, time, stamina, hunger, injury, funds, and long-term goals.
-2. **Real-Time Strategy Replanning**
-   - Immediately evaluates unexpected work outcomes, windfalls, sudden injuries, or player interruptions, **aborting unsafe/outdated plans** and dynamically switching to optimal damage-control, monetization, or recovery actions.
-3. **Natural Dialogue & Multi-Turn Social Negotiation**
-   - Supports rolling multi-turn memory (last 3 raw turns + automatic `<state>` summary compression), haggling, refusing freeloaders, high-risk trap avoidance, player typo robustness, and **zero false-trigger actions on pure small talk** (`<action>无</action>`).
-   - Automatically switches `<say>` to **in-character inner monologue** during autonomous system events (never awkwardly greeting thin air).
-4. **Game-Engine-Controllable 4-Tag Protocol (`<reason><action><state><say>`)**
-   - Strictly separates compact reasoning (`<reason>`), menu-faithful tool/action calls (`<action>`, supporting zero-shot renamed menus), structured state updates (`<state>`), and character dialogue (`<say>`).
-   - **Discrete Metric/Affinity Buckets**: Outputs strictly bounded buckets (`无 / 小幅+1 / 中幅+2 / 大幅+3 / 小幅-1 / 中幅-2 / 大幅-3`) with **100% zero LLM arithmetic leakage**, leaving exact numerical deltas fully under game designer / engine control.
-5. **Extreme Edge Compression (`1.50 GB → 256.2 MB`, -83%)**
-   - **MiniNPC-0.8B-v4**: Lossless Post-SFT BPE Vocabulary Pruning (`248,320 → 46,976` tokens, `752.4M → 546.2M` params) + domain `imatrix` quantization → **`256.2 MB`** (`IQ3_M`) or **`304.8 MB`** (`IQ4_XS-q4emb`, 100% menu faithful), running at **663–774 tok/s** single-stream.
+| Model | Params | Base Architecture | Benchmark | Status | License |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| [**Mini-NPC-2B-20270101**](https://huggingface.co/111evan09/Mini-NPC-2B-20270101) | 1.88B | Text-only `Qwen3.5-2B` | **17 / 18 PASS** (`COMBINED 384/384`, `WORDING 312/312`, `REFCHECK 576/576`) | **Latest v1 Release** | Apache 2.0 |
+| [**Mini-NPC-0.8B-20270101**](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101) | 0.75B | Text-only `Qwen3.5-0.8B` | **11 / 18 PASS** (`Curfew 1920/1920`, `Failure Recall 64/64`, `4-Goal 300/300`) | **Latest v1 Release** | Apache 2.0 |
+| [Mini-NPC-0.8B-Experimental](https://huggingface.co/111evan09/Mini-NPC-0.8B-Experimental) | 0.75B | Early Experimental | Legacy prototype | Archived | Apache 2.0 |
+| [Mini-NPC-119M-Experimental](https://huggingface.co/111evan09/Mini-NPC-119M-Experimental) | 119M | Early Experimental | Legacy prototype | Archived | Apache 2.0 |
 
 ---
 
-## 2. Training Pipeline
+## 2. 18-Gate Autonomous Planning Benchmark
 
-All training, data synthesis/rewriting, lossless vocab pruning, quantization, evaluation, and interactive demo scripts are open-sourced on both **GitHub** and **HuggingFace**:
-
-1. **Stage 1 — Domain Mid-training (Annealing)**: Packed-sequence domain adaptation on 40K Chinese RPG/NPC narrative & dialogue blocks (`data/midtrain.jsonl`).
-2. **Stage 2 — Tag-Weighted Unified Anti-Cliché SFT**: Trained on 47.6K curated 4-Tag examples (`data/sft_train.jsonl`) covering daily scheduling, dynamic replanning, social negotiation, trap avoidance, and typo-robust small talk. Uses **strict prompt loss masking** (`labels=-100`, never learning user typos) and balanced tag loss weights (`<action>` 1.8x, `<reason>` 1.3x, `<say>` 1.3x, `<state>` 1.0x).
-3. **Stage 3 — Dual Polish + Model Soup**: Two complementary refinement runs on 38.2K high-density polish samples (`data/sft_polish.jsonl`), merged in weight space (`0.55 A + 0.45 B`).
-4. **Stage 4 — Lossless BPE Vocab Pruning + Domain `imatrix` Quantization**: Prunes unused multilingual tokens (`248K → 47K`) with recursive BPE merge closure (zero retraining, 100% identical tokenization on target corpora), followed by 512-sample stratified NPC `imatrix` quantization to 3-bit / 4-bit GGUF.
-
----
-
-## 3. Benchmarks (`MiniNPC-0.8B-v4`, `v41_eval_300` + 5 Live Probes)
-
-| Tier | Vocab / Params | File Size | Single-Stream | Batch-8 | Format | Menu Faithful | Discrete Bucket | Math-Free | Monologue | Multi-Step | Live Probes |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| BF16 Full | 248K / 752M | 1,500 MB | ~65 tok/s | — | 99.7% | 100.0% | 100% | 100% | 100% | 100% | 5/5 |
-| Unpruned `IQ4_XS` | 248K / 752M | 486.4 MB | 610.8 tok/s | 1627 tok/s | 93.33% | 100.0% | 100% | 100% | 100.0% | 100% | 5/5 |
-| Pruned `Q4_K_M` | 47K / 546M | 340.2 MB | **774.1 tok/s** | 1957 tok/s | 94.33% | 99.33% | 100% | 100% | 99.67% | 100% | 5/5 |
-| Pruned `IQ4_XS` | 47K / 546M | 316.6 MB | 711.2 tok/s | 1971 tok/s | 93.67% | **100.0%** | 100% | 100% | **100.0%** | 100% | 5/5 |
-| **Pruned `IQ4_XS-q4emb` (Recommended)** | **47K / 546M** | **304.8 MB** | 725.1 tok/s | **2029 tok/s** | 93.33% | **100.0%** | **100%** | **100%** | **100.0%** | **100%** | **5/5** |
-| **Pruned `IQ3_M` (Smallest Edge Tier)** | **47K / 546M** | **256.2 MB** | 663.1 tok/s | 1874 tok/s | **97.67%** | 99.0% | **100%** | **100%** | 99.67% | **100%** | **5/5** |
-
----
-
-## 4. Repository Structure
-
-```text
-MiniNPC/
-├── demo/
-│   └── serve_npc_v3.py              # Interactive multi-model Web Playground & JSON API
-├── scripts/
-│   ├── train/
-│   │   ├── run_midtrain_v4.py       # Stage 1: Packed-sequence domain mid-training
-│   │   ├── run_sft_v3.py            # Stage 2/3: Tag-weighted 4-Tag SFT (strict prompt masking)
-│   │   └── soup_v4.py               # Weight-space Model Soup utility
-│   ├── data/
-│   │   ├── build_v4_data.py         # Base v4 dataset builder
-│   │   ├── build_v41_dataset.py     # Balanced + closed-loop boosted SFT mixer
-│   │   ├── rewrite_v4_discrete_buckets.py  # Discrete affinity bucket rewriter
-│   │   ├── rewrite_iter3_concise_hard.py   # Concise anti-cliché rewriter
-│   │   └── synth_v41_closedloop_buckets.py # Autonomous scheduling & replanning synthesizer
-│   ├── quant/
-│   │   ├── prune_vocab_v4.py        # 100% lossless post-SFT BPE vocabulary pruner
-│   │   ├── eval_gguf_v4.py          # GGUF benchmark runner (speed + 300-row + 5 probes)
-│   │   └── models_9000.example.json # Multi-model frontend switcher config example
-│   └── eval/
-│       ├── eval_v4_scenarios.py     # 7-dimension scenario evaluation suite
-│       ├── eval_v3_constrained.py   # Production <action> Menu-Trie constrained decoding
-│       └── judge_v4_35b.py          # LLM-as-a-Judge evaluator
-├── requirements.txt
-└── LICENSE
-```
+| Benchmark Gate | Threshold | Mini-NPC-2B-20270101 | Mini-NPC-0.8B-20270101 |
+| :--- | :---: | :---: | :---: |
+| Independent Short Scenarios | 64/80 | **76/80** (PASS) | **69/80** (PASS) |
+| Plan Inquiry (Accurate, No Action) | 74/80 | **80/80** (PASS) | **80/80** (PASS) |
+| Plan Inquiry (Valid & No Proposal) | 80/80 | **80/80** (PASS) | **80/80** (PASS) |
+| Career Slot Reservation | 576/640 | **640/640** (PASS) | **638/640** (PASS) |
+| Novel Context (8/8 All-Correct) | 12/24 | **13/24** (PASS) | 9/24 |
+| Reference Switch & Comparison | 24/32 | **30/32** (PASS) | **30/32** (PASS) |
+| Historical Fact Comparison | 2900/3840 | **3192/3840** (PASS) | 2588/3840 |
+| Failure Receipt Recall | 52/64 | **64/64** (PASS) | **64/64** (PASS) |
+| 4-Goal Daily Balance | 284/300 | **300/300** (PASS) | **300/300** (PASS) |
+| Multi-Day Goals & Commitments | 110/133 | **112/133** (PASS) | 103/133 |
+| 30-Day Simulation (Clock Time) | 48/64 | **59/64** (PASS) | 46/64 |
+| 30-Day Simulation (Countdown) | 48/64 | **59/64** (PASS) | 46/64 |
+| Hero 30-Day Full Completion | 30/32 | **32/32** (PASS) | **30/32** (PASS) |
+| Community 30-Day Full Completion | 60/64 | 59/64 | 59/64 |
+| Unauthorized Action Execution | 0 | **0** (PASS) | **0** (PASS) |
+| On-Time Curfew / Bedtime | 1900/1920 | **1907/1920** (PASS) | **1920/1920** (PASS) |
+| 7-Day Promotion & Duty Schedule | 58/64 | **61/64** (PASS) | 53/64 |
+| Novel Context False Proposals | 0/16 | **0/16** (PASS) | **0/16** (PASS) |
+| **Total Gates Passed** | **18** | **17 / 18 PASS** | **11 / 18 PASS** |
 
 ---
 
-## 5. Quick Start
+## 3. Honest Assessment: Strengths & Current Limitations
 
-### Option A: Run `256 MB` GGUF Locally + Interactive Web Playground
+### What v1 (`20270101`) Does Well
+- **Autonomous Multi-Step Scheduling & Hard Rule Compliance**: Reliably juggles daily routines, career deadlines, curfew constraints, and 30-day multi-day simulations with **0 unauthorized executions**.
+- **Receipt-Driven Dynamic Replanning**: Remembers execution failures (`64/64`) and adapts plans immediately when external game events occur.
+- **Anti-Spoofing & Strict 4-Tag Protocol**: Outputs deterministic `<reason><action><state><say>` tags and refuses unauthorized/false proposals (`0/16` false proposals in novel contexts).
+- **Lightweight Edge Footprint**: Text-only `Qwen3.5` weights (`~3.7 GB` bf16 for 2B, `~1.6 GB` bf16 for 0.8B; even smaller with 4-bit quantization).
 
-Download any GGUF from [`111evan09/MiniNPC-0.8B-v4`](https://huggingface.co/111evan09/MiniNPC-0.8B-v4) (e.g., `gguf/mini_npc_v4_pruned-IQ3_M.gguf`):
-
-```bash
-# 1. Start llama-server
-llama-server -m mini_npc_v4_pruned-IQ3_M.gguf --host 127.0.0.1 --port 9102 -ngl 99 -c 8192 -np 2
-
-# 2. Launch Web Playground (pure Python stdlib in GGUF proxy mode, instant boot!)
-python demo/serve_npc_v3.py --gguf_port 9102 --model_label "MiniNPC-0.8B-v4 IQ3_M (256MB)" --port 9000
-```
-
-Multi-model live switcher:
-```bash
-python demo/serve_npc_v3.py --models_json scripts/quant/models_9000.example.json --port 9000
-```
-
-### Option B: Reproduce Training & Lossless Vocab Pruning
-
-```bash
-# Stage 1: Domain Mid-training
-python scripts/train/run_midtrain_v4.py \
-  --init_model <base_model> --data data/midtrain.jsonl --out_dir runs/stage1_midtrain
-
-# Stage 2: Tag-Weighted 4-Tag SFT
-python scripts/train/run_sft_v3.py \
-  --init_model runs/stage1_midtrain --train_data data/sft_train.jsonl \
-  --run_dir runs/stage2_sft --max_len 2048 --epochs 2.0 --grad_ckpt
-
-# Stage 3: Model Soup
-python scripts/train/soup_v4.py \
-  --ckpts runs/polish_a/final runs/polish_b/final --weights 0.55 0.45 --out runs/final_soup
-
-# Stage 4: Lossless BPE Vocab Pruning
-python scripts/quant/prune_vocab_v4.py --src runs/final_soup --dst runs/final_pruned
-```
+### Current Limitations of v1 (`20270101`)
+- **Formulaic Open Dialogue (`<say>`)**: Heavy focus on structured planning benchmarks made `<say>` short and somewhat robotic during freeform multi-turn player chat.
+- **Prompt Format Sensitivity**: Optimized for structured bracketed KV inputs (`[安排]`, `[本轮]`, `[当轮可选]`). Generalization to arbitrary dynamic KV schemas (e.g., Three Kingdoms grand strategy, romance, management, JSON/function actions) and pure casual chatting is limited.
 
 ---
 
-## License
+## 4. Release Roadmap
 
-- Code and Dataset (`MiniNPC-v4-Dataset`): **Apache-2.0**.
-- `MiniNPC-0.8B-v4`: Fine-tuned from `Qwen/Qwen3.5-0.8B`, licensed under **Apache-2.0**.
+### Phase 1 — Autonomous Planning Edition (`20270101`, Released)
+- **`Mini-NPC-2B-20270101`** & **`Mini-NPC-0.8B-20270101`**: Establishes rock-solid autonomous planning, rule obedience, failure-receipt memory, and 4-Tag engine controllability.
+
+### Phase 2 — Universal Open-KV & Natural Multi-Turn Conversational Edition (*In Active Training*)
+- Directly addresses every limitation of v1 using a new **100K two-stage seed-driven synthesis pipeline** (grounded in open-source narrative corpora) + native **ChatML** format:
+  - **Dynamic Open-KV Compatibility**: Works across arbitrary idiomatic KV formats (`[KV]`, `【手札】`, `colon KV`, `JSON KV + function_call()`).
+  - **10 Complex Game Genres**: Three Kingdoms/grand strategy, open-world fantasy/wuxia adventure, management/tycoon, romance/raising, sci-fi/warfare, court intrigue, survival, and daily town life.
+  - **Natural Human-Like `<say>` & Multi-Turn Dialogue**: Deep multi-turn context tracking, subtext/persona fidelity, strict `<action>无</action>` on pure casual chat, while retaining autonomous planning, dynamic replanning, and anti-spoofing.
+
+### Phase 3 — Vision-Enabled Multimodal Mini-NPC (*Planned Next*)
+- Brings **native visual perception** into Mini-NPC so game NPCs can directly understand game screenshots, spatial scenes, minimaps, and UI cues alongside structured game-engine KV states. Architecture and training plan will be published after Phase 2 ships.
+
+---
+
+## 5. License
+
+This repository and all `20270101` model weights are released under the **Apache License 2.0**.
