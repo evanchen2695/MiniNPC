@@ -7,9 +7,11 @@
 **Open-Source Edge Game AI NPC Models: Universal Dynamic KV, Autonomous Planning, Receipt-Driven Replanning & Natural Multi-Turn Dialogue (`Apache 2.0`)**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HF v2 2B](https://img.shields.io/badge/🤗%20Latest%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/Mini-NPC-2B-20270102)
-[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/Mini-NPC-2B-20270101)
-[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101)
+[![HF v2 2B](https://img.shields.io/badge/🤗%20Latest%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/Mini-NPC-2B-v2-20270102)
+
+> **Open v2 Training Dataset**: [111evan09/Mini-NPC-v2-Dataset-100K](https://huggingface.co/datasets/111evan09/Mini-NPC-v2-Dataset-100K) (99,999 train + 500 holdout test, CC-BY-4.0)
+[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/Mini-NPC-2B-v1-20270101)
+[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/Mini-NPC-0.8B-v1-20270101)
 
 ---
 
@@ -17,16 +19,16 @@
 
 | Model | Edition | Params | Format | Key Highlights | License |
 | :--- | :---: | :---: | :---: | :--- | :---: |
-| [**Mini-NPC-2B-20270102**](https://huggingface.co/111evan09/Mini-NPC-2B-20270102) | **v2 (Latest Recommended)** | 1.88B | Native **ChatML** | **100% 4-Tag / Menu / Pure-Chat**, 5 dynamic KV styles (incl. JSON+functions), 10 genres, **4.672/5.0** Judge | Apache 2.0 |
+| [**Mini-NPC-2B-v2-20270102**](https://huggingface.co/111evan09/Mini-NPC-2B-v2-20270102) | **v2 (Latest Recommended)** | 1.88B | Native **ChatML** | **100% 4-Tag / Menu / Pure-Chat**, 5 dynamic KV styles (incl. JSON+functions), 10 genres, **4.672/5.0** Judge | Apache 2.0 |
 | `Mini-NPC-0.8B-20270102` | **v2 (In Training)** | 0.75B | Native **ChatML** | Same 100K universal open-KV dataset, ultra-lightweight edge tier (*releasing shortly*) | Apache 2.0 |
-| [Mini-NPC-2B-20270101](https://huggingface.co/111evan09/Mini-NPC-2B-20270101) | v1 Planning Baseline | 1.88B | Structured KV | 17/18 planning gates PASS (`COMBINED 384/384`, `REFCHECK 576/576`) | Apache 2.0 |
-| [Mini-NPC-0.8B-20270101](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101) | v1 Planning Baseline | 0.75B | Structured KV | 11/18 planning gates PASS (`Curfew 1920/1920`, `Failure Recall 64/64`) | Apache 2.0 |
+| [Mini-NPC-2B-v1-20270101](https://huggingface.co/111evan09/Mini-NPC-2B-v1-20270101) | v1 Planning Baseline | 1.88B | Structured KV | 17/18 planning gates PASS (`COMBINED 384/384`, `REFCHECK 576/576`) | Apache 2.0 |
+| [Mini-NPC-0.8B-v1-20270101](https://huggingface.co/111evan09/Mini-NPC-0.8B-v1-20270101) | v1 Planning Baseline | 0.75B | Structured KV | 11/18 planning gates PASS (`Curfew 1920/1920`, `Failure Recall 64/64`) | Apache 2.0 |
 
 ---
 
-## 2. v2 (`Mini-NPC-2B-20270102`) Evaluation Results
+## 2. v2 (`Mini-NPC-2B-v2-20270102`) Evaluation Results
 
-| Metric (500 Zero-Overlap Holdout Samples) | Raw `Qwen3.5-2B` Base | **Mini-NPC-2B-20270102 (v2)** |
+| Metric (500 Zero-Overlap Holdout Samples) | Raw `Qwen3.5-2B` Base | **Mini-NPC-2B-v2-20270102 (v2)** |
 | :--- | :---: | :---: |
 | **M1. Strict 4-Tag Parse Rate** (`<reason><action><state><say>`) | 0.0% (long `<think>` truncation) | **100.0% (500 / 500)** |
 | **M1b. `<state>` 3-Field Completeness** (`计划/情绪/关系变化`) | 0.0% | **100.0% (500 / 500)** |
@@ -54,9 +56,9 @@
 
 ## 4. Release Roadmap
 
-1. **v1 (`20270101`, Released) — Structured Autonomous Planning Baseline**: `Mini-NPC-2B-20270101` & `Mini-NPC-0.8B-20270101`.
+1. **v1 (`20270101`, Released) — Structured Autonomous Planning Baseline**: `Mini-NPC-2B-v1-20270101` & `Mini-NPC-0.8B-v1-20270101`.
 2. **v2 (`20270102`, Released / In Progress) — Universal Open-KV & Natural Multi-Turn Edition**:
-   - `Mini-NPC-2B-20270102` (**Live on Hugging Face**)
+   - `Mini-NPC-2B-v2-20270102` (**Live on Hugging Face**)
    - `Mini-NPC-0.8B-20270102` (*Currently training on the same 100K dataset*)
 3. **v3 (*Planned Next*) — Vision-Enabled Multimodal Mini-NPC**: Native visual perception of game screenshots, scenes, and UI fused with structured engine KV state.
 
