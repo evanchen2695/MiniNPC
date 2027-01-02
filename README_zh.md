@@ -7,9 +7,11 @@
 **开源端侧游戏 AI NPC 大模型：通用动态 KV 兼容、自主规划、动作回执重排与自然多轮对话（`Apache 2.0`）**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HF v2 2B](https://img.shields.io/badge/🤗%20最新%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/Mini-NPC-2B-20270102)
-[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/Mini-NPC-2B-20270101)
-[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101)
+[![HF v2 2B](https://img.shields.io/badge/🤗%20最新%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/Mini-NPC-2B-v2-20270102)
+
+> **配套 v2 开源训练集**：[111evan09/Mini-NPC-v2-Dataset-100K](https://huggingface.co/datasets/111evan09/Mini-NPC-v2-Dataset-100K)（99,999 条训练集 + 500 条零重叠测试集，CC-BY-4.0）
+[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/Mini-NPC-2B-v1-20270101)
+[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/Mini-NPC-0.8B-v1-20270101)
 
 ---
 
@@ -17,16 +19,16 @@
 
 | 模型名称 | 版本定位 | 参数量 | 对话格式 | 核心亮点 | 协议 |
 | :--- | :---: | :---: | :---: | :--- | :---: |
-| [**Mini-NPC-2B-20270102**](https://huggingface.co/111evan09/Mini-NPC-2B-20270102) | **v2 最新推荐版** | 1.88B | 原生 **ChatML** | **4-Tag / 菜单忠实 / 纯闲聊全 100%**，5 种动态 KV（含 JSON+函数），10 大题材，裁判 **4.672/5.0** | Apache 2.0 |
+| [**Mini-NPC-2B-v2-20270102**](https://huggingface.co/111evan09/Mini-NPC-2B-v2-20270102) | **v2 最新推荐版** | 1.88B | 原生 **ChatML** | **4-Tag / 菜单忠实 / 纯闲聊全 100%**，5 种动态 KV（含 JSON+函数），10 大题材，裁判 **4.672/5.0** | Apache 2.0 |
 | `Mini-NPC-0.8B-20270102` | **v2 训练中** | 0.75B | 原生 **ChatML** | 同源 10 万条通用动态 KV 数据，超轻量端侧档位（*即将发布*） | Apache 2.0 |
-| [Mini-NPC-2B-20270101](https://huggingface.co/111evan09/Mini-NPC-2B-20270101) | v1 自主规划基线 | 1.88B | 结构化 KV | 18 项门禁 **17/18 PASS**（`COMBINED 384/384`、`REFCHECK 576/576`） | Apache 2.0 |
-| [Mini-NPC-0.8B-20270101](https://huggingface.co/111evan09/Mini-NPC-0.8B-20270101) | v1 自主规划基线 | 0.75B | 结构化 KV | 18 项门禁 **11/18 PASS**（`按时就寝 1920/1920`、`失败回忆 64/64`） | Apache 2.0 |
+| [Mini-NPC-2B-v1-20270101](https://huggingface.co/111evan09/Mini-NPC-2B-v1-20270101) | v1 自主规划基线 | 1.88B | 结构化 KV | 18 项门禁 **17/18 PASS**（`COMBINED 384/384`、`REFCHECK 576/576`） | Apache 2.0 |
+| [Mini-NPC-0.8B-v1-20270101](https://huggingface.co/111evan09/Mini-NPC-0.8B-v1-20270101) | v1 自主规划基线 | 0.75B | 结构化 KV | 18 项门禁 **11/18 PASS**（`按时就寝 1920/1920`、`失败回忆 64/64`） | Apache 2.0 |
 
 ---
 
-## 2. v2（`Mini-NPC-2B-20270102`）全指标评测成绩
+## 2. v2（`Mini-NPC-2B-v2-20270102`）全指标评测成绩
 
-| 核心评测指标（500 条零重叠盲测集） | 原始 `Qwen3.5-2B` 底座 | **Mini-NPC-2B-20270102 (v2)** |
+| 核心评测指标（500 条零重叠盲测集） | 原始 `Qwen3.5-2B` 底座 | **Mini-NPC-2B-v2-20270102 (v2)** |
 | :--- | :---: | :---: |
 | **M1. 4-Tag 严格解析率** (`<reason><action><state><say>`) | 0.0%（英文 `<think>` 超长截断） | **100.0% (500 / 500)** |
 | **M1b. `<state>` 三字段完整率** (`计划/情绪/关系变化`) | 0.0% | **100.0% (500 / 500)** |
@@ -54,9 +56,9 @@
 
 ## 4. 接下来的发布计划（Roadmap）
 
-1. **v1（`20270101`，已发布）— 结构化自主规划基线版**：`Mini-NPC-2B-20270101` 与 `Mini-NPC-0.8B-20270101`。
+1. **v1（`20270101`，已发布）— 结构化自主规划基线版**：`Mini-NPC-2B-v1-20270101` 与 `Mini-NPC-0.8B-v1-20270101`。
 2. **v2（`20270102`，已发布 / 训练中）— 通用动态 KV 与自然多轮对话版**：
-   - `Mini-NPC-2B-20270102`（**已上线 Hugging Face**）
+   - `Mini-NPC-2B-v2-20270102`（**已上线 Hugging Face**）
    - `Mini-NPC-0.8B-20270102`（*正在基于同源 10 万条数据训练，完成后立即发布*）
 3. **v3（*下一阶段规划*）— 带视觉感知的多模态 Mini-NPC**：结合游戏画面/场景/UI 视觉理解与引擎结构化 KV 共同决策。
 
