@@ -1,44 +1,44 @@
 # MiniNPC
 
 <p align="center">
-  <b>English</b> | <a href="README_zh.md">简体中文</a>
+  <b>English</b> | [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
 </p>
 
 **Open-Source Edge Game AI NPC Models: Universal Dynamic KV, Autonomous Planning, Receipt-Driven Replanning & Natural Multi-Turn Dialogue (`Apache 2.0`)**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HF v2 2B](https://img.shields.io/badge/🤗%20Latest%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-2B)
-- **Edge 0.8B**: [111evan09/MiniNPC-1.0-0.8B](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (99.8% 4-Tag, 99.77% Menu, 4.334/5.0 Judge)
+[![MiniNPC-1.0-2B](https://img.shields.io/badge/🤗%20Latest%201.0-MiniNPC--1.0--2B-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-2B)
+[![MiniNPC-1.0-0.8B](https://img.shields.io/badge/🤗%20Latest%201.0-MiniNPC--1.0--0.8B-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B)
+[![MiniNPC-1.0-Dataset](https://img.shields.io/badge/🤗%20Dataset-MiniNPC--1.0--100K-blue)](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)
+[![MiniNPC-0.9-Planner](https://img.shields.io/badge/🤗%20Legacy%200.9-MiniNPC--0.9--Planner-yellow)](https://huggingface.co/collections/111evan09/mininpc-09-autonomous-planner-legacy-6b38793b3dccf60531030517)
 
-> **Open v2 Training Dataset**: [111evan09/MiniNPC-1.0-Dataset-100K](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) (99,999 train + 500 holdout test, CC-BY-4.0)
-[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner)
-[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner)
+> **Collections on Hugging Face**: [**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/latest-mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
 
 ---
 
 ## 1. Released Models
 
-| Model | Edition | Params | Format | Key Highlights | License |
-| :--- | :---: | :---: | :---: | :--- | :---: |
-| [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) | **v2 (Latest Recommended)** | 1.88B | Native **ChatML** | **100% 4-Tag / Menu / Pure-Chat**, 5 dynamic KV styles (incl. JSON+functions), 10 genres, **4.672/5.0** Judge | Apache 2.0 |
-| `Mini-NPC-0.8B-20270102` | **v2 (In Training)** | 0.75B | Native **ChatML** | Same 100K universal open-KV dataset, ultra-lightweight edge tier (*releasing shortly*) | Apache 2.0 |
-| [MiniNPC-0.9-2B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) | v1 Planning Baseline | 1.88B | Structured KV | 17/18 planning gates PASS (`COMBINED 384/384`, `REFCHECK 576/576`) | Apache 2.0 |
-| [MiniNPC-0.9-0.8B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner) | v1 Planning Baseline | 0.75B | Structured KV | 11/18 planning gates PASS (`Curfew 1920/1920`, `Failure Recall 64/64`) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
 
 ---
 
 ## 2. v2 (`MiniNPC-1.0-2B`) Evaluation Results
 
-| Metric (500 Zero-Overlap Holdout Samples) | Raw `Qwen3.5-2B` Base | **MiniNPC-1.0-2B (v2)** |
-| :--- | :---: | :---: |
-| **M1. Strict 4-Tag Parse Rate** (`<reason><action><state><say>`) | 0.0% (long `<think>` truncation) | **100.0% (500 / 500)** |
-| **M1b. `<state>` 3-Field Completeness** (`计划/情绪/关系变化`) | 0.0% | **100.0% (500 / 500)** |
-| **M2. Menu Faithfulness** (zero hallucinated actions) | 0.0% | **100.0% (432 / 432)** |
-| **M2b. Action Conciseness** (avg chars) | — | **6.3 chars** |
-| **M3. Pure-Chat Strict No-Action** (`<action>无</action>`) | 0.0% | **100.0% (62 / 62)** |
-| **M3b. Robotic Template `<say>` Rate** | — | **0.0% (0 / 500)** |
-| **M6. Cross-Format KV Compatibility** (5 KV styles incl. JSON+functions) | 0.0% | **100.0% / 100.0% across all 5** |
-| **M7. LLM-as-a-Judge (1–5, Qwen4-35B, n=160)** | — | **4.672 / 5.0** (`Naturalness 4.744`, `Dialogue 4.894`, `Logic 4.513`, `Consistency 4.537`) |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge Latest** | 0.75B | Native **ChatML** | **99.8%** 4-Tag, **99.77%** Menu, **98.39%** Pure-Chat, **0%** Robotic, **4.334/5.0** Judge (1.5GB BF16) | Apache 2.0 |
 
 ---
 
@@ -55,13 +55,14 @@
 
 ---
 
-## 4. Release Roadmap
+## 4. Release Roadmap *(Newest on Top)*
 
-1. **v1 (`20270101`, Released) — Structured Autonomous Planning Baseline**: `MiniNPC-0.9-2B-Planner` & `MiniNPC-0.9-0.8B-Planner`.
-2. **v2 (`20270102`, Released / In Progress) — Universal Open-KV & Natural Multi-Turn Edition**:
-   - `MiniNPC-1.0-2B` (**Live on Hugging Face**)
-   - `Mini-NPC-0.8B-20270102` (*Currently training on the same 100K dataset*)
-3. **v3 (*Planned Next*) — Vision-Enabled Multimodal Mini-NPC**: Native visual perception of game screenshots, scenes, and UI fused with structured engine KV state.
+- **MiniNPC 2.0 (*Planned Next*) — Vision-Enabled Multimodal Game AI**: Native visual perception of game screenshots, character appearance, battlefields & HUD fused with structured engine KV state ().
+- **MiniNPC 1.0 (, Released — Latest) — Universal Open-KV & Natural Multi-Turn Edition**:
+  - [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) ( 4-Tag / Menu / Pure-Chat,  Judge)
+  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) ( 4-Tag,  Menu,  Judge)
+  - [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) ( train +  holdout test, )
+- **MiniNPC 0.9 (, Legacy) — Structured Autonomous Planning Baseline**: [](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) & [](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner).
 
 ---
 
