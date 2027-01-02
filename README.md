@@ -57,12 +57,12 @@
 
 ## 4. Release Roadmap *(Newest on Top)*
 
-- **MiniNPC 2.0 (*Planned Next*) — Vision-Enabled Multimodal Game AI**: Native visual perception of game screenshots, character appearance, battlefields & HUD fused with structured engine KV state ().
-- **MiniNPC 1.0 (, Released — Latest) — Universal Open-KV & Natural Multi-Turn Edition**:
-  - [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) ( 4-Tag / Menu / Pure-Chat,  Judge)
-  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) ( 4-Tag,  Menu,  Judge)
-  - [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) ( train +  holdout test, )
-- **MiniNPC 0.9 (, Legacy) — Structured Autonomous Planning Baseline**: [](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) & [](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner).
+- **MiniNPC 2.0 (*Planned Next*) — Vision-Enabled Multimodal Game AI**: Native visual perception of game screenshots, character appearance, battlefields & HUD fused with structured engine KV state (`MiniNPC-2.0-2B-Vision`).
+- **MiniNPC 1.0 (`2027-01-02`, Released — Latest) — Universal Open-KV & Natural Multi-Turn Edition**:
+  - [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) (`100%` 4-Tag / Menu / Pure-Chat, `4.672/5.0` Judge)
+  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (`99.8%` 4-Tag, `99.77%` Menu, `4.334/5.0` Judge)
+  - [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) (`99,999` train + `500` holdout test, `CC-BY-4.0`)
+- **MiniNPC 0.9 (`2027-01-01`, Legacy) — Structured Autonomous Planning Baseline**: [`MiniNPC-0.9-2B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) & [`MiniNPC-0.9-0.8B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner).
 
 ---
 
