@@ -1,7 +1,7 @@
 # MiniNPC
 
 <p align="center">
-  <a href="README.md">English</a> | [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+  <a href="README.md">English</a> | <b>简体中文</b>
 </p>
 
 **开源端侧游戏 AI NPC 大模型：通用动态 KV 兼容、自主规划、动作回执重排与自然多轮对话（`Apache 2.0`）**
@@ -12,58 +12,90 @@
 [![MiniNPC-1.0-Dataset](https://img.shields.io/badge/🤗%20开源数据集-MiniNPC--1.0--100K-blue)](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)
 [![MiniNPC-0.9-Planner](https://img.shields.io/badge/🤗%20上代%200.9-MiniNPC--0.9--Planner-yellow)](https://huggingface.co/collections/111evan09/mininpc-09-autonomous-planner-legacy-6b38793b3dccf60531030517)
 
-> **Hugging Face 最新合集**：[**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/latest-mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
+> **Hugging Face 推荐合集**：[**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/latest-mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
 
 ---
 
-## 1. 已发布模型一览
+## 1. 已发布模型与开源数据集
 
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-
----
-
-## 2. v2（`MiniNPC-1.0-2B`）全指标评测成绩
-
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| 模型 / 数据集 | 版本定位 | 规模（BF16） | 对话协议 | 核心亮点 | 开源协议 |
+| :--- | :---: | :---: | :---: | :--- | :---: |
+| [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) | **1.0 旗舰主力** | 1.88B（3.8 GB） | 原生 **ChatML** | **4-Tag / 菜单忠实 / 纯闲聊全 100%**，5 种动态 KV（含 JSON），10 大题材，裁判 **4.672/5.0** | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 极致端侧** | 0.75B（1.5 GB） | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**，适合手机与高并发 NPC | Apache 2.0 |
+| [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) | **1.0 开源语料** | 99,999 训练 + 500 评测 | Open-KV + 四标签 | 10 大题材 × 8 类行为模式 × 5 种动态 KV + 5K 中文通用防遗忘语料 | CC-BY-4.0 |
+| [MiniNPC-0.9-2B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) | 0.9 上代基线 | 1.88B | 结构化 KV | 固定字段自主规划基线（`17/18` PASS） | Apache 2.0 |
+| [MiniNPC-0.9-0.8B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner) | 0.9 上代基线 | 0.75B | 结构化 KV | 固定字段自主规划基线（`11/18` PASS） | Apache 2.0 |
 
 ---
 
-## 3. 优势与当前局限（坦诚说明）
+## 2. MiniNPC 1.0 全指标评测成绩（500 条零重叠留出评测集）
 
-### v2（`20270102`）核心优势
-- **极强游戏引擎兼容性**：原生适配 `[KV]`、`【手札】`、冒号 KV、紧凑 KV、`JSON + 函数式指令` 五种输入风格，`<action>` 平均仅 **6.3 字**且 **100%** 忠于输入菜单。
-- **真正活人感多轮对话**：彻底消灭 v1 机器人模板腔（`0.0%`），在三国外交、恋爱傲娇、商战杀价、末日求生与纯闲聊场景中自然贴合人设与潜台词。
-- **完整规划-回执-互动闭环**：支持系统驱动个人日常排程、收到动作失败/突发事件回执后即时止损重排，以及随时插入玩家多轮自由对话。
-
-### 2B 体量下的小瑕疵
-- 面对 6~7 步重叠时间窗的复杂日常排程时，偶发细粒度状态先后顺序小偏差（如把午饭排得略早）。
-- 少数长闲聊回合 `<say>` 偶发带角色名前缀。
-
----
-
-## 4. 接下来的发布计划（Roadmap）
-
-1. **v1（`20270101`，已发布）— 结构化自主规划基线版**：`MiniNPC-0.9-2B-Planner` 与 `MiniNPC-0.9-0.8B-Planner`。
-2. **v2（`20270102`，已发布 / 训练中）— 通用动态 KV 与自然多轮对话版**：
-   - `MiniNPC-1.0-2B`（**已上线 Hugging Face**）
-   - `Mini-NPC-0.8B-20270102`（*正在基于同源 10 万条数据训练，完成后立即发布*）
-3. **v3（*下一阶段规划*）— 带视觉感知的多模态 Mini-NPC**：结合游戏画面/场景/UI 视觉理解与引擎结构化 KV 共同决策。
+| 评测指标 | 原始 Qwen3.5-2B | **MiniNPC-1.0-0.8B** | **MiniNPC-1.0-2B** |
+| :--- | :---: | :---: | :---: |
+| **M1：四标签严格合规率**（`<reason><action><state><say>`） | 0.0% | **99.8% (499/500)** | **100.0% (500/500)** |
+| **M1：`<state>` 结构字段完整率** | 0.0% | **99.8% (499/500)** | **100.0% (500/500)** |
+| **M2：菜单忠实度（不造词）** | — | **99.77% (431/432)** | **100.0% (432/432)** |
+| **M3：纯闲聊严格无行动** | — | **98.39% (61/62)** | **100.0% (62/62)** |
+| **M3：机器人模板腔比例** | — | **0.0%** | **0.0%** |
+| **M6：5 种动态 KV 兼容率**（方括号 / 手札 / 冒号 / JSON / 紧凑） | 0.0% | **98.9%–100.0%** | **100.0%** |
+| **M7：Qwen4-35B 裁判综合分**（n=160，1–5 分制） | — | **4.334 / 5.0** | **4.672 / 5.0** |
+| — 对话连贯性 / 活人自然度 | — | 4.569 / 4.456 | 4.894 / 4.744 |
+| — 动作台词一致性 / 推理逻辑 | — | 4.194 / 4.119 | 4.537 / 4.513 |
 
 ---
 
-## 5. 开源协议
-本项目代码与全部模型权重均采用 **Apache License 2.0** 协议，可自由用于独立游戏与商业项目。
+## 3. 快速上手
+
+```bash
+pip install -r requirements.txt
+python examples/quickstart.py --model 111evan09/MiniNPC-1.0-2B
+```
+
+### 启动交互式 Web 沙盒（7 大题材预设 + 动作执行成功/失败回执闭环）
+```bash
+python demo/serve_sandbox.py --model 111evan09/MiniNPC-1.0-2B --port 9000
+```
+
+> **重要提示（ChatML 模板）**：推理时请直接以 `<|im_start|>assistant\n` 开头，**不要**自动注入空的 `<think>\n\n</think>\n\n` 标签。仓库内的 `examples/quickstart.py` 与 `demo/serve_sandbox.py` 均已正确处理。
+
+---
+
+## 4. 游戏引擎接入建议（坦诚边界）
+- **推荐职责分工**：硬规则（倒计时死线算术、前置物品检查、权限校验、合法动作菜单过滤）由游戏引擎先算好并把准确进度写入 KV；模型专注负责角色内心的 `<reason>` 权衡、下一步 `<action>` 决策、回执动态重排与活人感 `<say>` 对话。
+- **2B 与 0.8B 选型**：核心剧情主角 / 复杂多轮潜台词博弈推荐 **`MiniNPC-1.0-2B`**；普通城镇 NPC / 手机端 / 高并发场景推荐 **`MiniNPC-1.0-0.8B`**。
+
+---
+
+## 5. 仓库目录结构
+
+```text
+MiniNPC/
+├── examples/
+│   └── quickstart.py          # 极简 Transformers 推理与四标签解析示例
+├── demo/
+│   └── serve_sandbox.py       # 多题材 Web 交互沙盒（含系统日程 + 动作回执闭环）
+├── scripts/
+│   └── eval/
+│       ├── eval_open_kv.py    # 500 条零重叠 M1-M6 硬指标 + LLM 裁判评测脚本
+│       └── eval_tapg221.py    # 真实游戏正反序菜单 + 连续三步任务基准脚本
+├── requirements.txt
+├── README.md
+└── README_zh.md
+```
+
+---
+
+## 6. 演进路线图 *(按时间自下而上，最新置顶)*
+
+- **MiniNPC 2.0（*下一代规划中*）— 视觉多模态游戏 AI NPC**：原生融合游戏画面感知（角色外观/战场态势/建造布局/HUD）与引擎动态 KV 状态（`MiniNPC-2.0-2B-Vision`）。
+- **MiniNPC 1.0（`2027-01-02`，已发布 · 最新主推）— 通用动态 KV 与活人多轮对话版**：
+  - [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B)（4-Tag / 菜单 / 纯闲聊全 `100%`，裁判 `4.672/5.0`）
+  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B)（4-Tag `99.8%`，菜单 `99.77%`，裁判 `4.334/5.0`）
+  - [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)（`99,999` 条训练集 + `500` 条测试集，`CC-BY-4.0`）
+- **MiniNPC 0.9（`2027-01-01`，上代基线）— 结构化自主规划基线版**：[`MiniNPC-0.9-2B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) 与 [`MiniNPC-0.9-0.8B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner)。
+- **Experimental（`2026-12`，历史归档）**：早期 `119M` / `0.8B` 原型探索（`Mini-NPC-*-Experimental`）。
+
+---
+
+## 7. 开源协议
+本项目代码与模型权重均采用 **Apache License 2.0** 协议，可自由用于独立游戏与商业项目。
