@@ -12,7 +12,7 @@
 [![MiniNPC-1.0-Dataset](https://img.shields.io/badge/🤗%20开源数据集-MiniNPC--1.0--100K-blue)](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)
 [![MiniNPC-0.9-Planner](https://img.shields.io/badge/🤗%20上代%200.9-MiniNPC--0.9--Planner-yellow)](https://huggingface.co/collections/111evan09/mininpc-09-autonomous-planner-legacy-6b38793b3dccf60531030517)
 
-> **Hugging Face 推荐合集**：[**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
+> **Hugging Face 推荐合集**：[**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/latest-mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
 
 ---
 
