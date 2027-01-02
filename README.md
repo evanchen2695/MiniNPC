@@ -21,7 +21,7 @@
 | Model / Dataset | Tier | Size (BF16 / Q6_K) | Protocol | Highlights | License |
 | :--- | :---: | :---: | :---: | :--- | :---: |
 | [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) | **1.0 Flagship** | 3.6 GB / **1.48 GB** | Clean **ChatML** | `eval_500` **100%** 4-Tag/Menu/Pure-Chat & **4.702/5.0** Judge; `TAPG-221` **32/32** Receipt, **8/8** Plan, **6/8** 3-Step, **0/32** Leak | Apache 2.0 |
-| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge** | 1.45 GB / **601 MB** | Clean **ChatML** | `eval_500` **99.6%** 4-Tag, **99.77%** Menu, **4.348/5.0** Judge; `TAPG-221` **30/32** Receipt, **7/8** Plan, **0/32** Leak | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 Edge** | 1.45 GB / **601 MB** | Clean **ChatML** | `eval_500` **100%** Menu/Pure-Chat & **4.423/5.0** Judge; `TAPG-221` **29/32** Receipt, **7/8** Plan, **5/8** 3-Step (Q6_K), **0/32** Leak | Apache 2.0 |
 | [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) | **1.0 Corpus** | 99,999 train + 500 test | Open-KV + 4-Tag | 10 genres × 8 behavioral modes × 5 KV formats + 5K general Chinese fluency subset | CC-BY-4.0 |
 | [MiniNPC-0.9-2B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) | 0.9 Legacy | 1.88B | Structured KV | Fixed-schema autonomous planning baseline (`17/18` PASS) | Apache 2.0 |
 | [MiniNPC-0.9-0.8B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner) | 0.9 Legacy | 0.75B | Structured KV | Fixed-schema autonomous planning baseline (`11/18` PASS) | Apache 2.0 |
@@ -36,13 +36,13 @@
 | :--- | :---: | :---: | :---: |
 | **M1: Strict 4-Tag Compliance** (`<reason><action><state><say>`) | 0.0% | **99.6% (498/500)** | **100.0% (500/500)** |
 | **M1: `<state>` Structured Fields** | 0.0% | **99.6% (498/500)** | **100.0% (500/500)** |
-| **M2: Action Menu Faithfulness** | — | **99.77% (432/433)** | **100.0% (434/434)** |
-| **M3: Pure-Chat Strict No-Action** | — | **98.39% (61/62)** | **100.0% (62/62)** |
+| **M2: Action Menu Faithfulness** | — | **100.0% (431/431)** | **100.0% (434/434)** |
+| **M3: Pure-Chat Strict No-Action** | — | **100.0% (62/62)** | **100.0% (62/62)** |
 | **M3: Robotic Template `<say>` Rate** | — | **0.0%** | **0.0%** |
 | **M6: All 5 KV Styles** (`[KV]`, `【手札】`, `k:v`, `JSON`, Compact) | 0.0% | **98.9%–100.0%** | **100.0%** |
-| **M7: Qwen4-35B LLM-as-a-Judge** (n=160, 1–5 scale) | — | **4.348 / 5.0** | **4.702 / 5.0** |
-| — Dialogue Coherence / Naturalness | — | 4.662 / 4.519 | 4.906 / 4.763 |
-| — Action-Say Consistency / Reasoning Logic | — | 4.106 / 4.106 | 4.594 / 4.544 |
+| **M7: Qwen4-35B LLM-as-a-Judge** (n=160, 1–5 scale) | — | **4.423 / 5.0** | **4.702 / 5.0** |
+| — Dialogue Coherence / Naturalness | — | 4.619 / 4.594 | 4.906 / 4.763 |
+| — Action-Say Consistency / Reasoning Logic | — | 4.338 / 4.144 | 4.594 / 4.544 |
 
 ### Gate 2: Real-Game Stress Test (`TAPG-221` via `llama.cpp`, Clean ChatML)
 
@@ -50,8 +50,8 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **MiniNPC-1.0-2B (F16)** | 3.60 GB | **32/32 (100%)** | **8/8 (100%)** | **6/8** | **0/32 (0%)** | **4/4** |
 | **MiniNPC-1.0-2B (Q6_K)** | **1.48 GB** | **31/32** | **8/8 (100%)** | **5/8** | **0/32 (0%)** | **4/4** |
-| **MiniNPC-1.0-0.8B (F16)** | 1.45 GB | **30/32** | **7/8** | **3/8** | **0/32 (0%)** | **4/4** |
-| **MiniNPC-1.0-0.8B (Q6_K)** | **601 MB** | **29/32** | **7/8** | **2/8** | **0/32 (0%)** | **4/4** |
+| **MiniNPC-1.0-0.8B (F16)** | 1.45 GB | **29/32** | **7/8** | **4/8** | **0/32 (0%)** | **4/4** |
+| **MiniNPC-1.0-0.8B (Q6_K)** | **601 MB** | **28/32** | **7/8** | **5/8** | **0/32 (0%)** | **4/4** |
 
 ---
 
@@ -112,7 +112,7 @@ MiniNPC/
 - **MiniNPC 2.0 (*Planned Next*) — Vision-Enabled Multimodal Game AI**: Native visual perception of game screenshots, character appearance, battlefields & HUD fused with structured engine KV state (`MiniNPC-2.0-2B-Vision`).
 - **MiniNPC 1.0 (`2027-01-02`, Released — Latest) — Universal Open-KV, State-Machine & Natural Dialogue Edition**:
   - [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) (`eval_500` **100%** & **4.702/5.0** Judge; `TAPG-221` **32/32** receipt, **8/8** plan, **0/32** leak; `1.48 GB` Q6_K)
-  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (`eval_500` **99.6%** & **4.348/5.0** Judge; `TAPG-221` **30/32** receipt, **7/8** plan, **0/32** leak; `601 MB` Q6_K)
+  - [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (`eval_500` **100%** Menu/Pure-Chat & **4.423/5.0** Judge; `TAPG-221` **29/32** receipt, **7/8** plan, **5/8** 3-step Q6_K, **0/32** leak; `601 MB` Q6_K)
   - [**MiniNPC-1.0-Dataset-100K**](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K) (`99,999` train + `500` holdout test, `CC-BY-4.0`)
 - **MiniNPC 0.9 (`2027-01-01`, Legacy) — Structured Autonomous Planning Baseline**: [`MiniNPC-0.9-2B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) & [`MiniNPC-0.9-0.8B-Planner`](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner).
 - **Experimental (`2026-12`, Archived)**: Early `119M` / `0.8B` prototypes (`Mini-NPC-*-Experimental`).
