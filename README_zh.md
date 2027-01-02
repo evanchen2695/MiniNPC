@@ -8,6 +8,7 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![HF v2 2B](https://img.shields.io/badge/🤗%20最新%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-2B)
+- **Edge 0.8B**: [111evan09/MiniNPC-1.0-0.8B](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (99.8% 4-Tag, 99.77% Menu, 4.334/5.0 Judge)
 
 > **配套 v2 开源训练集**：[111evan09/MiniNPC-1.0-Dataset-100K](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)（99,999 条训练集 + 500 条零重叠测试集，CC-BY-4.0）
 [![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner)
