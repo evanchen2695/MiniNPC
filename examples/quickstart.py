@@ -1,4 +1,4 @@
-"""Minimal quickstart for MiniNPC-1.1-2B / MiniNPC-1.1-0.8B with direct ChatML & 4-tag parser."""
+"""Minimal quickstart for MiniNPC-1.0-2B / MiniNPC-1.0-0.8B with direct ChatML & 4-tag parser."""
 import argparse
 import re
 import torch
@@ -30,7 +30,7 @@ TAG_RE = re.compile(
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="111evan09/MiniNPC-1.1-2B")
+    ap.add_argument("--model", default="111evan09/MiniNPC-1.0-2B")
     args = ap.parse_args()
 
     tok = AutoTokenizer.from_pretrained(args.model)
