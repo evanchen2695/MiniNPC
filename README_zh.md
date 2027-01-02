@@ -51,6 +51,15 @@ pip install -r requirements.txt
 python examples/quickstart.py --model 111evan09/MiniNPC-1.0-2B
 ```
 
+### 端侧 GGUF 量化一键运行（`Q6_K` 实测性价比之王）
+```bash
+# 2B Q6_K（仅 1.48 GB，较 F16 压缩 59% 且实测零掉点）
+ollama run hf.co/111evan09/MiniNPC-1.0-2B:Q6_K
+
+# 0.8B Q6_K（仅 601 MB，较 F16 压缩 58% 且实测零掉点）
+ollama run hf.co/111evan09/MiniNPC-1.0-0.8B:Q6_K
+```
+
 ### 启动交互式 Web 沙盒（7 大题材预设 + 动作执行成功/失败回执闭环）
 ```bash
 python demo/serve_sandbox.py --model 111evan09/MiniNPC-1.0-2B --port 9000
