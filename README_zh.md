@@ -1,44 +1,44 @@
 # MiniNPC
 
 <p align="center">
-  <a href="README.md">English</a> | <b>简体中文</b>
+  <a href="README.md">English</a> | [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
 </p>
 
 **开源端侧游戏 AI NPC 大模型：通用动态 KV 兼容、自主规划、动作回执重排与自然多轮对话（`Apache 2.0`）**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![HF v2 2B](https://img.shields.io/badge/🤗%20最新%20v2-Mini--NPC--2B--20270102-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-2B)
-- **Edge 0.8B**: [111evan09/MiniNPC-1.0-0.8B](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) (99.8% 4-Tag, 99.77% Menu, 4.334/5.0 Judge)
+[![MiniNPC-1.0-2B](https://img.shields.io/badge/🤗%20最新%201.0-MiniNPC--1.0--2B-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-2B)
+[![MiniNPC-1.0-0.8B](https://img.shields.io/badge/🤗%20最新%201.0-MiniNPC--1.0--0.8B-brightgreen)](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B)
+[![MiniNPC-1.0-Dataset](https://img.shields.io/badge/🤗%20开源数据集-MiniNPC--1.0--100K-blue)](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)
+[![MiniNPC-0.9-Planner](https://img.shields.io/badge/🤗%20上代%200.9-MiniNPC--0.9--Planner-yellow)](https://huggingface.co/collections/111evan09/mininpc-09-autonomous-planner-legacy-6b38793b3dccf60531030517)
 
-> **配套 v2 开源训练集**：[111evan09/MiniNPC-1.0-Dataset-100K](https://huggingface.co/datasets/111evan09/MiniNPC-1.0-Dataset-100K)（99,999 条训练集 + 500 条零重叠测试集，CC-BY-4.0）
-[![HF v1 2B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--2B--20270101-yellow)](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner)
-[![HF v1 0.8B](https://img.shields.io/badge/🤗%20v1-Mini--NPC--0.8B--20270101-orange)](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner)
+> **Hugging Face 最新合集**：[**[Latest] MiniNPC 1.0 — Open-KV Game AI**](https://huggingface.co/collections/111evan09/latest-mininpc-10-open-kv-game-ai-6b38793d75c9ae56624efebf)
 
 ---
 
 ## 1. 已发布模型一览
 
-| 模型名称 | 版本定位 | 参数量 | 对话格式 | 核心亮点 | 协议 |
-| :--- | :---: | :---: | :---: | :--- | :---: |
-| [**MiniNPC-1.0-2B**](https://huggingface.co/111evan09/MiniNPC-1.0-2B) | **v2 最新推荐版** | 1.88B | 原生 **ChatML** | **4-Tag / 菜单忠实 / 纯闲聊全 100%**，5 种动态 KV（含 JSON+函数），10 大题材，裁判 **4.672/5.0** | Apache 2.0 |
-| `Mini-NPC-0.8B-20270102` | **v2 训练中** | 0.75B | 原生 **ChatML** | 同源 10 万条通用动态 KV 数据，超轻量端侧档位（*即将发布*） | Apache 2.0 |
-| [MiniNPC-0.9-2B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-2B-Planner) | v1 自主规划基线 | 1.88B | 结构化 KV | 18 项门禁 **17/18 PASS**（`COMBINED 384/384`、`REFCHECK 576/576`） | Apache 2.0 |
-| [MiniNPC-0.9-0.8B-Planner](https://huggingface.co/111evan09/MiniNPC-0.9-0.8B-Planner) | v1 自主规划基线 | 0.75B | 结构化 KV | 18 项门禁 **11/18 PASS**（`按时就寝 1920/1920`、`失败回忆 64/64`） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
 
 ---
 
 ## 2. v2（`MiniNPC-1.0-2B`）全指标评测成绩
 
-| 核心评测指标（500 条零重叠盲测集） | 原始 `Qwen3.5-2B` 底座 | **MiniNPC-1.0-2B (v2)** |
-| :--- | :---: | :---: |
-| **M1. 4-Tag 严格解析率** (`<reason><action><state><say>`) | 0.0%（英文 `<think>` 超长截断） | **100.0% (500 / 500)** |
-| **M1b. `<state>` 三字段完整率** (`计划/情绪/关系变化`) | 0.0% | **100.0% (500 / 500)** |
-| **M2. 菜单忠实度（零幻觉动作）** | 0.0% | **100.0% (432 / 432)** |
-| **M2b. 动作精简度（平均字符数）** | — | **6.3 字** |
-| **M3. 纯闲聊严格无行动率** (`<action>无</action>`) | 0.0% | **100.0% (62 / 62)** |
-| **M3b. 机器人模板腔比例** | — | **0.0% (0 / 500)** |
-| **M6. 五种动态 KV 跨格式兼容**（含 JSON + 函数式指令） | 0.0% | **全 5 种 100.0% / 100.0%** |
-| **M7. Qwen4-35B 裁判盲测 4 维均分（1~5分，n=160）** | — | **4.672 / 5.0**（活人感 `4.744` / 多轮承接 `4.894` / 推理 `4.513` / 言行一致 `4.537`） |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
+| [**MiniNPC-1.0-0.8B**](https://huggingface.co/111evan09/MiniNPC-1.0-0.8B) | **1.0 端侧最新版** | 0.75B | 原生 **ChatML** | **99.8%** 四标签、**99.77%** 菜单忠实、**0%** 模板腔、裁判 **4.334/5.0**（BF16 仅 1.5GB） | Apache 2.0 |
 
 ---
 
