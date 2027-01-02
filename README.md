@@ -51,6 +51,15 @@ pip install -r requirements.txt
 python examples/quickstart.py --model 111evan09/MiniNPC-1.0-2B
 ```
 
+### Local Edge Inference via GGUF (`Q6_K` — Best Cost-Performance)
+```bash
+# 2B Q6_K (1.48 GB, 59% smaller than F16, zero accuracy drop)
+ollama run hf.co/111evan09/MiniNPC-1.0-2B:Q6_K
+
+# 0.8B Q6_K (601 MB, 58% smaller than F16, zero accuracy drop)
+ollama run hf.co/111evan09/MiniNPC-1.0-0.8B:Q6_K
+```
+
 ### Interactive Web Sandbox (7 Presets + Action Receipt Loop)
 ```bash
 python demo/serve_sandbox.py --model 111evan09/MiniNPC-1.0-2B --port 9000
